@@ -1,13 +1,15 @@
 {
   "name": "@reedsy/rich-text",
-  "version": "4.1.0-reedsy.5.1.1",
+  "version": "4.1.0-reedsy.6.0.0",
   "description": "OT type for rich text",
   "author": "Jason Chen <jhchen7@gmail.com>",
   "homepage": "https://github.com/ottypes/rich-text",
   "main": "index.js",
   "dependencies": {
-    "@reedsy/quill-delta": "^5.1.0-reedsy.4.0.1",
-    "@types/sharedb": "^5.1.0 || ^6.0.1"
+    "@reedsy/quill-delta": "^5.1.0-reedsy.4.0.1"
+  },
+  "peerDependencies": {
+    "sharedb": "^9.0.0-beta.1"
   },
   "devDependencies": {
     "chai": "^4.2.0",
