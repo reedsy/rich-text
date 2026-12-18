@@ -29,8 +29,23 @@ jobs:
       run: npm test -- --forbid-only
     - name: Check release script
       run: bash -n release.sh
+
+  release:
+    needs:
+    - build
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+    - uses: actions/checkout@v7
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '24.x'
+        registry-url: 'https://npm.pkg.github.com'
     - name: Release
-      if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
       run: ./release.sh
       env:
         NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
